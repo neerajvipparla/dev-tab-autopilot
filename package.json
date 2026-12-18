@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Sort Chrome tabs into groups using TypeSafe Jev",
+  "description": "Sort Chrome tabs into groups using TypeSafe Jev or OpenRouter decision models",
   "scripts": {
     "test": "node --test test/*.test.js",
     "test:jev": "node scripts/smoke-jev.mjs"

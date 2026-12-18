@@ -11,18 +11,38 @@
       <h1>Dev Tab Autopilot</h1>
       <p class="lead">
         Group names are generated from your open tabs, plus any <strong>custom groups</strong> you add.
-        TypeSafe Jev picks the best fit per tab. Your API key stays in Chrome sync storage.
+        A decision model (TypeSafe Jev, or one on OpenRouter) picks the best fit per tab. Your API keys stay in Chrome sync storage.
       </p>
 
       <section>
+        <h2>Decision model</h2>
+        <p class="help">Which service picks a group for each tab.</p>
+        <label class="radio"><input type="radio" name="provider" value="jev" /> TypeSafe Jev — direct TypeSafe API</label>
+        <label class="radio"><input type="radio" name="provider" value="openrouter" /> OpenRouter — any OpenRouter decision model, including free ones</label>
+      </section>
+
+      <section>
         <h2>TypeSafe API key</h2>
-        <p class="help">From <a href="https://console.typesafe.ai/settings/keys" target="_blank" rel="noreferrer">console.typesafe.ai/settings/keys</a>. Required for sorting.</p>
+        <p class="help">From <a href="https://console.typesafe.ai/settings/keys" target="_blank" rel="noreferrer">console.typesafe.ai/settings/keys</a>. Required when using TypeSafe Jev.</p>
         <input id="apiKey" type="password" placeholder="apikey_…" autocomplete="off" spellcheck="false" />
       </section>
 
       <section>
+        <h2>OpenRouter</h2>
+        <p class="help">API key from <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noreferrer">openrouter.ai/settings/keys</a>. Required when using OpenRouter.</p>
+        <input id="openrouterApiKey" type="password" placeholder="sk-or-…" autocomplete="off" spellcheck="false" />
+        <label class="field-label" for="openrouterModel">Model</label>
+        <input id="openrouterModel" type="text" autocomplete="off" spellcheck="false" placeholder="nvidia/nemotron-3.5-decision-8b:free" />
+        <p class="help">
+          Any OpenRouter decision model (one served by <code>/api/v1/decisions</code>).
+          <code>:free</code> models are limited to 20 requests a minute and 50 a day (1000 a day once you've bought $10 of credits).
+          Each tab not yet cached is one request, and results are cached for 7 days. If a sort hits the limit, the remaining tabs stay where they are.
+        </p>
+      </section>
+
+      <section>
         <h2>Custom groups</h2>
-        <p class="help">Always offered to Jev when sorting (in addition to auto-detected names). Add things like <code>Work</code>, <code>Interview prep</code>, <code>Side project</code>.</p>
+        <p class="help">Always offered to the model when sorting (in addition to auto-detected names). Add things like <code>Work</code>, <code>Interview prep</code>, <code>Side project</code>.</p>
         <div class="add-row">
           <input id="newGroup" type="text" maxlength="48" placeholder="New group name" />
           <button type="button" id="addGroup" class="ghost">Add</button>

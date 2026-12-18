@@ -10,7 +10,7 @@
     <main>
       <header>
         <h1>Dev Tab Autopilot</h1>
-        <p class="sub">Auto-named groups via TypeSafe Jev</p>
+        <p class="sub" id="providerLabel">Auto-named groups via TypeSafe Jev</p>
       </header>
 
       <div class="row status" id="status">Checking…</div>
@@ -32,6 +32,15 @@
       <div id="customPreview" class="row custom-preview"></div>
 
       <pre id="result" class="result" hidden></pre>
+
+      <section class="groups">
+        <div class="groups-head">Groups in this window</div>
+        <ul id="groupList" class="group-list"></ul>
+        <div class="group-actions">
+          <button id="closeSelectedBtn" type="button" class="ghost danger" disabled>Close selected</button>
+          <button id="closeAllBtn" type="button" class="ghost danger" disabled>Close all</button>
+        </div>
+      </section>
 
       <footer>
         <a href="options.html" target="_blank">Settings</a>

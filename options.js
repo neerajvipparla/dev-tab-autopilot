@@ -1,6 +1,14 @@
-import { getSettings, saveSettings, normalizeCustomGroups, clearCache } from './lib/settings.js';
+import {
+  getSettings,
+  saveSettings,
+  normalizeCustomGroups,
+  clearCache,
+  DEFAULT_OPENROUTER_MODEL,
+} from './lib/settings.js';
 
 const apiKeyEl = document.getElementById('apiKey');
+const openrouterKeyEl = document.getElementById('openrouterApiKey');
+const openrouterModelEl = document.getElementById('openrouterModel');
 const minConfidenceEl = document.getElementById('minConfidence');
 const excludeEl = document.getElementById('excludePatterns');
 const distractionEl = document.getElementById('distractionAtEnd');
@@ -56,6 +64,11 @@ newGroupEl.addEventListener('keydown', (e) => {
 async function load() {
   const s = await getSettings();
   apiKeyEl.value = s.apiKey || '';
+  openrouterKeyEl.value = s.openrouterApiKey || '';
+  openrouterModelEl.value = s.openrouterModel || DEFAULT_OPENROUTER_MODEL;
+  document.querySelectorAll('input[name="provider"]').forEach((el) => {
+    el.checked = el.value === (s.provider || 'jev');
+  });
   minConfidenceEl.value = String(s.minConfidence ?? 0.45);
   excludeEl.value = s.excludePatterns || '';
   distractionEl.checked = s.distractionAtEnd !== false;
@@ -68,9 +81,13 @@ async function load() {
 
 document.getElementById('save').addEventListener('click', async () => {
   const runMode = document.querySelector('input[name="runMode"]:checked')?.value || 'manual';
+  const provider = document.querySelector('input[name="provider"]:checked')?.value || 'jev';
 
   await saveSettings({
+    provider,
     apiKey: apiKeyEl.value.trim(),
+    openrouterApiKey: openrouterKeyEl.value.trim(),
+    openrouterModel: openrouterModelEl.value.trim() || DEFAULT_OPENROUTER_MODEL,
     runMode,
     minConfidence: Number(minConfidenceEl.value) || 0.45,
     excludePatterns: excludeEl.value,
