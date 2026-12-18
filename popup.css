@@ -107,6 +107,8 @@ select {
   margin: 0;
   max-height: 140px;
   overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font-size: 11px;
   background: var(--card);
   border: 1px solid var(--border);
@@ -160,4 +162,85 @@ a {
 
 .hint {
   color: var(--muted);
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.groups-head {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.group-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.group-list label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.group-list input {
+  margin: 0;
+}
+
+.group-list .dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.group-list .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group-list .count,
+.group-list .empty {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.group-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.group-actions button {
+  flex: 1;
+}
+
+.ghost:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ghost.danger {
+  color: var(--err);
+}
+
+.ghost.danger.armed {
+  color: white;
+  background: var(--err);
+  border-color: var(--err);
 }

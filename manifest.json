@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Dev Tab Autopilot",
-  "version": "0.3.0",
-  "description": "Sort tabs into auto-named Chrome groups with TypeSafe Jev.",
+  "version": "0.4.0",
+  "description": "Sort tabs into auto-named Chrome groups with TypeSafe Jev or an OpenRouter decision model.",
   "permissions": ["tabs", "tabGroups", "storage"],
-  "host_permissions": ["https://api.typesafe.ai/*"],
+  "host_permissions": ["https://api.typesafe.ai/*", "https://openrouter.ai/*"],
   "background": {
     "service_worker": "background.js",
     "type": "module"
